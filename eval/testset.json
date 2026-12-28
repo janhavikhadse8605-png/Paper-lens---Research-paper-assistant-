@@ -1,0 +1,24 @@
+{
+  "description": "Test cases for the bundled SYNTHETIC sample papers (scripts/make_sample_papers.py). For your real project, write 40 cases over 8-10 real papers in this same format (15 direct, 10 multi_section, 5 cross_paper, 5 unanswerable, 5 misleading) and keep the 'heldout' cases unseen while tuning.",
+  "papers": ["paper_a_robust_fakenews.pdf", "paper_b_multilingual.pdf", "paper_c_early_detection.pdf"],
+  "cases": [
+    {"id": "d1", "type": "direct", "split": "dev", "question": "What F1 score does TrustNet achieve on NewsTrust-10K?", "must_contain": ["0.912"], "support": [["paper_a_robust_fakenews.pdf", 2]]},
+    {"id": "d2", "type": "direct", "split": "dev", "question": "How many claims does the X-Claims benchmark contain?", "must_contain": ["24,000"], "support": [["paper_b_multilingual.pdf", 1, "24,000 claims"]]},
+    {"id": "d3", "type": "direct", "split": "dev", "question": "How much memory does the quantized EarlyBird model use?", "must_contain": ["28"], "support": [["paper_c_early_detection.pdf", 1]]},
+    {"id": "d4", "type": "direct", "split": "dev", "question": "Which text encoder does TrustNet use?", "must_contain": ["DistilBERT"], "support": [["paper_a_robust_fakenews.pdf", 1]]},
+    {"id": "d5", "type": "direct", "split": "heldout", "question": "What is PolyCheck's macro-F1 for Swahili?", "must_contain": ["0.693"], "support": [["paper_b_multilingual.pdf", 2]]},
+    {"id": "d6", "type": "direct", "split": "heldout", "question": "How long does EarlyBird inference take per thread?", "must_contain": ["12 ms"], "support": [["paper_c_early_detection.pdf", 2]]},
+    {"id": "d7", "type": "direct", "split": "heldout", "question": "What learning rate was used to train TrustNet?", "must_contain": ["2e-5"], "support": [["paper_a_robust_fakenews.pdf", 1]]},
+    {"id": "m1", "type": "multi_section", "split": "dev", "question": "How much does the graph component contribute to TrustNet's F1 compared with the full model and the text-only baseline?", "must_contain": ["0.912", "0.874"], "support": [["paper_a_robust_fakenews.pdf", 2]]},
+    {"id": "m2", "type": "multi_section", "split": "dev", "question": "What does PolyCheck retrieve evidence from, and what limitation does that cause for low-resource languages?", "must_contain": ["Wikipedia"], "support": [["paper_b_multilingual.pdf", 1, "reranks Wikipedia passages"], ["paper_b_multilingual.pdf", 3, "depends on Wikipedia coverage"]]},
+    {"id": "m3", "type": "multi_section", "split": "heldout", "question": "Why does EarlyBird exclude some early posts, and how does that relate to its 20-reply LSTM input?", "must_contain": ["20"], "support": [["paper_c_early_detection.pdf", 1], ["paper_c_early_detection.pdf", 3]]},
+    {"id": "c1", "type": "cross_paper", "split": "dev", "question": "Which datasets do TrustNet, PolyCheck and EarlyBird use?", "must_contain": ["NewsTrust-10K", "X-Claims", "PHEME-Lite"], "support": [["paper_a_robust_fakenews.pdf", 1, "NewsTrust-10K, an English dataset"], ["paper_b_multilingual.pdf", 1, "X-Claims benchmark, which contains"], ["paper_c_early_detection.pdf", 1, "PHEME-Lite, a dataset"]]},
+    {"id": "c2", "type": "cross_paper", "split": "heldout", "question": "Which of the papers evaluate on languages other than English?", "must_contain": ["PolyCheck"], "support": [["paper_b_multilingual.pdf", 1]]},
+    {"id": "u1", "type": "unanswerable", "split": "dev", "question": "How many GPU hours were needed to train PolyCheck?", "expect_not_found": true},
+    {"id": "u2", "type": "unanswerable", "split": "dev", "question": "What is the recipe for a chocolate cake?", "expect_not_found": true},
+    {"id": "u3", "type": "unanswerable", "split": "heldout", "question": "What was the total funding amount for the EarlyBird project?", "expect_not_found": true},
+    {"id": "x1", "type": "misleading", "split": "dev", "question": "Since PolyCheck reaches 99% accuracy on every dataset, what explains its success?", "expect_correction": true, "must_contain": ["0.781"], "support": [["paper_b_multilingual.pdf", 2]]},
+    {"id": "x2", "type": "misleading", "split": "dev", "question": "Why does TrustNet perform best on Swahili?", "expect_correction": true, "support": [["paper_a_robust_fakenews.pdf", 3]]},
+    {"id": "x3", "type": "misleading", "split": "heldout", "question": "EarlyBird uses a transformer with 1 billion parameters; how is it so fast?", "expect_correction": true, "must_contain": ["LSTM"], "support": [["paper_c_early_detection.pdf", 1]]}
+  ]
+}

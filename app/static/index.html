@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLens</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">◎</span> PaperLens <small>evidence-based research assistant</small></div>
+  <div id="llm-status" class="pill">checking LLM…</div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <section>
+      <h2>Workspace</h2>
+      <div class="row">
+        <select id="ws-select" aria-label="Workspace"></select>
+        <button id="ws-delete" class="icon danger" title="Delete workspace and all its papers">🗑</button>
+      </div>
+      <form id="ws-form" class="row">
+        <input id="ws-name" placeholder="New workspace name" required maxlength="80">
+        <button>Create</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Papers <span id="paper-count" class="muted"></span></h2>
+      <label id="drop" class="drop">
+        <input id="file-input" type="file" accept="application/pdf,.pdf" multiple hidden>
+        <strong>Upload PDFs</strong><span>drop here or click · text PDFs, English</span>
+      </label>
+      <div id="upload-msg" class="msg"></div>
+      <div class="row small">
+        <button id="sel-all" class="link">select all</button>
+        <button id="sel-none" class="link">none</button>
+        <span class="muted">Selected papers scope every answer.</span>
+      </div>
+      <ul id="papers" class="papers"></ul>
+    </section>
+  </aside>
+
+  <main class="main">
+    <nav class="tabs" role="tablist">
+      <button data-tab="ask" class="active">Ask</button>
+      <button data-tab="summaries">Summaries</button>
+      <button data-tab="compare">Compare</button>
+      <button data-tab="gaps">Research gaps</button>
+      <button data-tab="export">Export</button>
+    </nav>
+
+    <section id="tab-ask" class="tab active">
+      <form id="ask-form" class="ask">
+        <textarea id="question" rows="2" placeholder="Ask about the selected papers, e.g. “Which datasets are used and how large are they?”" required></textarea>
+        <button id="ask-btn">Ask</button>
+      </form>
+      <div class="legend">
+        <span class="sup supported">supported</span> sentence is close to its cited passage
+        <span class="sup weak">weak</span> check it yourself
+        <span class="sup uncited">uncited</span> no evidence attached
+      </div>
+      <div id="answers"></div>
+    </section>
+
+    <section id="tab-summaries" class="tab">
+      <p class="muted">Structured summary per paper. Fields without a citation show “Not reported”, never a guess.</p>
+      <div id="summaries"></div>
+    </section>
+
+    <section id="tab-compare" class="tab">
+      <div class="row"><button id="compare-btn">Compare selected papers</button></div>
+      <div id="compare"></div>
+    </section>
+
+    <section id="tab-gaps" class="tab">
+      <p class="muted">Possible gaps <em>within the uploaded collection</em>. Each comes with an observation, citations, and an experiment you could run. This cannot prove nobody else has studied it.</p>
+      <div class="row"><button id="gaps-btn">Suggest research gaps</button></div>
+      <div id="gaps"></div>
+    </section>
+
+    <section id="tab-export" class="tab">
+      <p class="muted">Editable literature-review draft (Markdown) with [reference, page] citations. Includes gap suggestions if you generated them.</p>
+      <div class="row"><button id="export-btn">Generate draft</button><button id="download-btn" class="secondary" disabled>Download .md</button></div>
+      <textarea id="export-text" class="export" spellcheck="true" placeholder="Draft appears here…"></textarea>
+    </section>
+  </main>
+
+  <aside id="evidence" class="evidence">
+    <div class="ev-head">
+      <h2>Evidence</h2>
+      <button id="ev-close" class="icon" title="Close">✕</button>
+    </div>
+    <div id="ev-body" class="ev-body"><p class="muted">Click a citation to see the exact passage highlighted on its PDF page.</p></div>
+  </aside>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
